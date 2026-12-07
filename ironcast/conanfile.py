@@ -6,7 +6,6 @@ from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain
 
 class Ironcast(ConanFile):
     name = "ironcast"
-    version = "0.5.0"
     license = "MIT"
     author = "Tomas Janeta tomas.janeta@proton.me>"
     url = "https://github.com/janetatomas1/ironcast.git"
@@ -26,6 +25,11 @@ class Ironcast(ConanFile):
         "webgpu": True,
         "vulkan": True,
     }
+
+    def set_version(self):
+        # Any tagged version: conan export ironcast/conanfile.py --version <tag>; source() checks the tag out.
+        # Without --version (e.g. install.py), the current release.
+        self.version = self.version or "0.5.0"
 
     def config_options(self):
         # SDL_GPU has no web driver, and there is no Vulkan in the browser
