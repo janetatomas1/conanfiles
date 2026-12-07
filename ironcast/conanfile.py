@@ -79,26 +79,6 @@ class Ironcast(ConanFile):
             ]:
                 self.requires(r, transitive_headers=True)
 
-    def layout(self):
-        # Editable (conan editable add on this recipe, inside an ironcast checkout): the checkout is the source and
-        # its CMake preset's build folder (build/<preset>) the build, so dependents use what you last built there.
-        # Elsewhere (the Conan cache) the recipe sits alone and the default layout applies.
-        checkout = os.path.join(self.recipe_folder, "..", "..", "..")
-        if not os.path.isfile(os.path.join(checkout, "cmake", "ironcastConfig.cmake.in")):
-            return
-
-        compiler = str(self.settings.compiler)
-        if self.settings.os == "Emscripten":
-            compiler = "emscripten"
-        elif self.settings.os == "Windows" and compiler == "clang":
-            compiler = "clang-cl"
-
-        self.folders.root = os.path.join("..", "..", "..")
-        self.folders.source = "."
-        self.folders.build = os.path.join("build", f"{compiler}-{str(self.settings.build_type).lower()}")
-        # The build tree has ironcastConfig.cmake (see package_info) and version.hpp.
-        self.cpp.build.builddirs = ["."]
-
     def generate(self):
         tc = CMakeToolchain(self)
         # A package needs only the libraries.
