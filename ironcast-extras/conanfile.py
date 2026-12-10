@@ -1,3 +1,5 @@
+import os
+
 from conan import ConanFile
 from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain
 
@@ -11,25 +13,28 @@ class IroncastExtras(ConanFile):
     settings = "os", "compiler", "build_type", "arch"
     exports_sources = "src/*", "include/*"
 
-    # Add-on libraries to build, each with its own dependencies: ironcast::charts (ImPlot / ImPlot3D).
+    # Add-on libraries to build, each named after the library it wraps: ironcast::implot (ImPlot / ImPlot3D).
     options = {
-        "charts": [True, False],
+        "implot": [True, False],
     }
     default_options = {
-        "charts": True,
+        "implot": True,
     }
 
     def requirements(self):
         # 0.x: a minor version may break the API, so stay within one.
         self.requires("ironcast/[>=0.5 <0.6]", transitive_headers=True)
 
-        if self.options.charts:
+        if self.options.implot:
             for r in ["implot/1.0", "implot3d/1.0"]:
                 self.requires(r, transitive_headers=True)
 
+    def build_requirements(self):
+        self.test_requires("gtest/1.17.0")
+
     def generate(self):
         tc = CMakeToolchain(self)
-        tc.variables["IRONCAST_EXTRAS_CHARTS"] = bool(self.options.charts)
+        tc.variables["IRONCAST_EXTRAS_IMPLOT"] = bool(self.options.implot)
         tc.generate()
         deps = CMakeDeps(self)
         deps.generate()
@@ -56,5 +61,7 @@ class IroncastExtras(ConanFile):
         cmake.install()
 
     def package_info(self):
-        if self.options.charts:
-            self.cpp_info.libs = ["ironcast_charts"]
+        # ironcast-extras installs its own CMake package (find_package(ironcast-extras COMPONENTS implot), see
+        # cmake/ironcast-extrasConfig.cmake.in), like ironcast: dependents use it, not a CMakeDeps one.
+        self.cpp_info.set_property("cmake_find_mode", "none")
+        self.cpp_info.builddirs = [os.path.join("lib", "cmake", "ironcast-extras")]
