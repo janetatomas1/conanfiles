@@ -14,14 +14,17 @@ class IroncastExtras(ConanFile):
     exports_sources = "src/*", "include/*"
 
     # Add-on libraries to build, each named after the library it wraps: ironcast::implot (ImPlot / ImPlot3D),
-    # ironcast::inspector (widget inspector plugin, no extra dependency).
+    # ironcast::inspector (widget inspector plugin) and ironcast::background (window backgrounds plugin), neither
+    # with an extra dependency.
     options = {
         "implot": [True, False],
         "inspector": [True, False],
+        "background": [True, False],
     }
     default_options = {
         "implot": True,
         "inspector": True,
+        "background": True,
     }
 
     def requirements(self):
@@ -39,6 +42,7 @@ class IroncastExtras(ConanFile):
         tc = CMakeToolchain(self)
         tc.variables["IRONCAST_EXTRAS_IMPLOT"] = bool(self.options.implot)
         tc.variables["IRONCAST_EXTRAS_INSPECTOR"] = bool(self.options.inspector)
+        tc.variables["IRONCAST_EXTRAS_BACKGROUND"] = bool(self.options.background)
         tc.generate()
         deps = CMakeDeps(self)
         deps.generate()
