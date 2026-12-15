@@ -6,10 +6,9 @@ from conan.tools.cmake import CMake, CMakeDeps, CMakeToolchain
 
 class IroncastExtras(ConanFile):
     name = "ironcast-extras"
-    version = "0.1.0"
     license = "MIT"
     author = "Tomas Janeta tomas.janeta@proton.me>"
-    url = "https://github.com/janetatomas1/ironcast-extras.git"
+    url = "https://github.com/janetatomas1/ironcast.git"
     settings = "os", "compiler", "build_type", "arch"
     exports_sources = "src/*", "include/*"
 
@@ -27,9 +26,12 @@ class IroncastExtras(ConanFile):
         "background": True,
     }
 
+    def set_version(self):
+        # Lives in the ironcast repository (extras/) and shares its version, see ironcast/conanfile.py.
+        self.version = self.version or "0.5.0"
+
     def requirements(self):
-        # 0.x: a minor version may break the API, so stay within one.
-        self.requires("ironcast/[>=0.5 <0.6]", transitive_headers=True)
+        self.requires(f"ironcast/{self.version}", transitive_headers=True)
 
         if self.options.implot:
             for r in ["implot/1.0", "implot3d/1.0"]:
@@ -49,14 +51,14 @@ class IroncastExtras(ConanFile):
 
     def source(self):
         self.run(
-            f"git clone {self.url} {self.name} --recursive && cd {self.name} && git checkout {self.version}",
+            f"git clone {self.url} ironcast --recursive && cd ironcast && git checkout {self.version}",
             cwd=self.source_folder,
         )
 
     def _configure_cmake(self):
         cmake = CMake(self)
         cmake.configure(
-            build_script_folder=f"{self.build_folder}/{self.name}"
+            build_script_folder=f"{self.build_folder}/ironcast/extras"
         )
         return cmake
 

@@ -86,6 +86,8 @@ class Ironcast(ConanFile):
         # A package needs only the libraries.
         tc.variables["IRONCAST_BUILD_EXAMPLES"] = False
         tc.variables["IRONCAST_UNIT_TESTS"] = False
+        # A package of its own, ironcast-extras.
+        tc.variables["IRONCAST_EXTRAS"] = False
         tc.variables["IRONCAST_GUI_TESTS"] = False
         # ironcast::testing renders with OpenGL.
         tc.variables["IRONCAST_TESTING"] = bool(self.options.opengl)
