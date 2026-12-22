@@ -28,7 +28,7 @@ class IroncastExtras(ConanFile):
 
     def set_version(self):
         # Lives in the ironcast repository (extras/) and shares its version, see ironcast/conanfile.py.
-        self.version = self.version or "0.5.0"
+        self.version = self.version or "0.6.0"
 
     def requirements(self):
         self.requires(f"ironcast/{self.version}", transitive_headers=True)

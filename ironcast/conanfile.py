@@ -29,7 +29,7 @@ class Ironcast(ConanFile):
     def set_version(self):
         # Any tagged version: conan export ironcast/conanfile.py --version <tag>; source() checks the tag out.
         # Without --version (e.g. install.py), the current release.
-        self.version = self.version or "0.5.0"
+        self.version = self.version or "0.6.0"
 
     def config_options(self):
         # SDL_GPU has no web driver, and there is no Vulkan in the browser
