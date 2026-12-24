@@ -7,4 +7,6 @@ compiler.version=13
 os=Linux
 
 [conf]
+# vk-bootstrap ignores fPIC: its own option defaults to BUILD_SHARED_LIBS
+vk-bootstrap/*:tools.cmake.cmaketoolchain:extra_variables={'VK_BOOTSTRAP_POSITION_INDEPENDENT_CODE': 'ON'}
 tools.cmake.cmaketoolchain:generator=Ninja

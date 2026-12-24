@@ -8,4 +8,7 @@ compiler.libcxx=libstdc++
 
 [conf]
 tools.cmake.cmaketoolchain:extra_variables={'CMAKE_CXX_COMPILER': 'clang++', 'CMAKE_C_COMPILER': 'clang'}
+# vk-bootstrap ignores fPIC: its own option defaults to BUILD_SHARED_LIBS. After the line above, which it
+# replaces for vk-bootstrap.
+vk-bootstrap/*:tools.cmake.cmaketoolchain:extra_variables={'CMAKE_CXX_COMPILER': 'clang++', 'CMAKE_C_COMPILER': 'clang', 'VK_BOOTSTRAP_POSITION_INDEPENDENT_CODE': 'ON'}
 tools.cmake.cmaketoolchain:generator=Ninja

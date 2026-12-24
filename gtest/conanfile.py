@@ -12,6 +12,9 @@ class GTest(ConanFile):
     author = ""
     url = "https://github.com/google/googletest"
     settings = "os", "compiler", "build_type", "arch"
+    # Position-independent, so the static library links into shared objects (e.g. Python modules)
+    options = {"fPIC": [True, False]}
+    default_options = {"fPIC": True}
 
     def generate(self):
         tc = CMakeToolchain(self)

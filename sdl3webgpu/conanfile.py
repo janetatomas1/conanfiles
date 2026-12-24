@@ -13,6 +13,9 @@ class SDL3WebGPU(ConanFile):
     author = ""
     url = "https://github.com/eliemichel/sdl3webgpu"
     settings = "os", "compiler", "build_type", "arch"
+    # Position-independent, so the static library links into shared objects (e.g. Python modules)
+    options = {"fPIC": [True, False]}
+    default_options = {"fPIC": True}
     exports_sources = ["CMakeLists.txt"]
     package_type = "static-library"
 

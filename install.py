@@ -26,9 +26,9 @@ def run(cmd):
 
 
 # Recipes not installed for a compiler: GLFW has no Emscripten platform, and in the browser apps use
-# Emscripten's own GLFW (-sUSE_GLFW=3).
+# Emscripten's own GLFW (-sUSE_GLFW=3). OpenCV isn't needed in the browser.
 skipped_recipes = {
-    "emscripten": ["glfw"],
+    "emscripten": ["glfw", "opencv"],
 }
 
 

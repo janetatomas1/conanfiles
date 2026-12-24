@@ -14,12 +14,14 @@ class Ironcast(ConanFile):
 
     # Backend libraries to build: ironcast::opengl, ironcast::sdlgpu, ironcast::webgpu and ironcast::vulkan.
     options = {
+        "fPIC": [True, False],
         "opengl": [True, False],
         "sdlgpu": [True, False],
         "webgpu": [True, False],
         "vulkan": [True, False],
     }
     default_options = {
+        "fPIC": True,
         "opengl": True,
         "sdlgpu": True,
         "webgpu": True,

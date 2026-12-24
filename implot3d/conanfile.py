@@ -12,6 +12,9 @@ class ImPlot3D(ConanFile):
     author = ""
     url = "https://github.com/brenocq/implot3d"
     settings = "os", "compiler", "build_type", "arch"
+    # Position-independent, so the static library links into shared objects (e.g. Python modules)
+    options = {"fPIC": [True, False]}
+    default_options = {"fPIC": True}
     exports_sources = ["CMakeLists.txt", "implot3dConfig.cmake.in"]
     requires = ["imgui/1.92.9b-docking"]
 

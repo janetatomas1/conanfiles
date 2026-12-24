@@ -17,6 +17,8 @@ class SDL(ConanFile):
 
     def generate(self):
         tc = CMakeToolchain(self)
+        # The shared library is position-independent anyway; this covers the static SDL3_test
+        tc.variables["CMAKE_POSITION_INDEPENDENT_CODE"] = True
         tc.generate()
         deps = CMakeDeps(self)
         deps.generate()
